@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Покупка билетов</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        #receipt { margin-top: 20px; padding: 15px; border: 1px solid #ccc; display: none; }
+        .error { color: red; border-color: red; }
+        .success { color: green; border-color: green; }
+    </style>
+</head>
+<body>
+    <h1>Оформление билетов</h1>
+    <form id="ticket-form">
+        <div class="form-group">
+            <label for="viewer-name">Имя зрителя:</label>
+            <input type="text" id="viewer-name" name="name">
+        </div>
+        <div class="form-group">
+            <label for="ticket-type">Тип билета:</label>
+            <select id="ticket-type" name="type">
+                <option value="standard">Стандарт (1500 тг.)</option>
+                <option value="vip">VIP (3000 тг.)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="ticket-qty">Количество билетов:</label>
+            <input type="number" id="ticket-qty" name="quantity" value="1">
+        </div>
+        <button type="submit">Купить билеты</button>
+    </form>
+
+    <div id="receipt"></div>
+
+    <script>
+        document.getElementById('ticket-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('viewer-name').value.trim();
+            const type = document.getElementById('ticket-type').value;
+            const qty = parseInt(document.getElementById('ticket-qty').value, 10);
+            const receipt = document.getElementById('receipt');
+
+            receipt.style.display = 'block';
+
+            if (!name) {
+                receipt.className = 'error';
+                receipt.textContent = 'Ошибка: Пожалуйста, введите имя зрителя.';
+                return;
+            }
+
+            if (isNaN(qty) || qty <= 0) {
+                receipt.className = 'error';
+                receipt.textContent = 'Ошибка: Количество билетов должно быть больше 0.';
+                return;
+            }
+
+            const pricePerTicket = type === 'vip' ? 3000 : 1500;
+            const total = pricePerTicket * qty;
+
+            receipt.className = 'success';
+            receipt.textContent = `Билеты оформлены на: ${name}. К оплате: ${total} тг.`;
+        });
+    </script>
+</body>
+</html>
